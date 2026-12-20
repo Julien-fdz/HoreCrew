@@ -1,0 +1,21 @@
+# Historique des versions
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+
+## [0.2.0] - 2026-12-20
+
+### Modifié
+- Code réorganisé : styles dans `assets/css/style.css`, logique dans `assets/js/app.js`.
+- README refondu : badges, sommaire, structure du dépôt, feuille de route.
+
+### Ajouté
+- Documentation dans `docs/` : cahier des charges, plan WordPress, guide de mise à jour.
+- Favicon, page 404 personnalisée.
+- `robots.txt` et balise `noindex`, pour que les offres fictives n'apparaissent pas sur Google.
+- Modèles d'issues et de Pull Request, vérification automatique du HTML et du JavaScript.
+- `.gitignore`, `.editorconfig`, `LICENSE` (tous droits réservés).
+
+## [0.1.0] - 2026-12-20
+
+### Ajouté
+- Première maquette cliquable de Horecrew, publiée sur GitHub Pages.
