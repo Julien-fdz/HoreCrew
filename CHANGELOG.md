@@ -2,6 +2,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.0] - 2026-12-22
+
+### Ajouté
+- App mobile dans `app/` : fil d'offres de la plus récente à la plus ancienne, sans recherche, en deux onglets (Emplois CDI/CDD · Extras & urgences).
+- Installable sur l'écran d'accueil (manifest + icônes), fonctionne hors ligne (service worker).
+- Offres de démonstration dans `data/offres.json`, prêtes à être remplacées par la base de données.
+- Vérification automatique étendue à l'app (HTML, JavaScript, JSON).
+
 ## [0.2.0] - 2026-12-20
 
 ### Modifié

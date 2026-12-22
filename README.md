@@ -7,6 +7,7 @@
 ![Statut](https://img.shields.io/badge/statut-prototype-8A5A00)
 
 👉 **Démo : https://luffy-ai-21.github.io/HoreCrew/**
+📱 **App mobile : https://luffy-ai-21.github.io/HoreCrew/app/** (à ajouter à l'écran d'accueil du téléphone)
 
 > **Prototype de démonstration.** Les offres, les établissements et les paiements sont fictifs. Rien n'est enregistré : tout disparaît quand on recharge la page. Le site est volontairement exclu des moteurs de recherche (`noindex`).
 
@@ -31,6 +32,11 @@
 - Code de lancement `FONDATEUR50` : annonce offerte.
 - Espace « Mes annonces » qui regroupe les candidatures reçues.
 
+**App mobile** (`app/`)
+- Fil d'offres sans recherche, de la plus récente à la plus ancienne.
+- Deux onglets : **Emplois** (CDI, CDD) et **Extras & urgences** (Extra, Flexi-job, Étudiant).
+- Installable sur l'écran d'accueil, utilisable sans réseau, mode sombre automatique.
+
 **Technique**
 - Pensé d'abord pour mobile, avec mode sombre automatique et accessibilité soignée (focus visible, zones tactiles de 44 px minimum).
 - Données structurées `schema.org/JobPosting`, prêtes pour Google for Jobs.
@@ -43,6 +49,12 @@ HoreCrew/
 ├── index.html              Page unique de l'application
 ├── 404.html                Page d'erreur personnalisée
 ├── robots.txt              Exclusion des moteurs de recherche (démo)
+├── app/                    App mobile (fil d'offres en 2 onglets)
+│   ├── index.html · app.css · app.js
+│   ├── manifest.webmanifest  Installation sur téléphone
+│   ├── sw.js               Fonctionnement hors ligne
+│   └── icons/              Icônes de l'app
+├── data/offres.json        Offres de démonstration (lues par l'app)
 ├── assets/
 │   ├── css/style.css       Styles (couleurs, mise en page, mode sombre)
 │   ├── js/app.js           Logique : données, filtres, formulaires, routeur
@@ -73,6 +85,8 @@ Le site est publié par **GitHub Pages** depuis la branche `main`, dossier racin
 
 - [x] Maquette cliquable complète (candidat et employeur)
 - [x] Mise en ligne de la démo sur GitHub Pages
+- [x] App mobile : fil d'offres Emplois / Extras & urgences
+- [ ] Brancher le site et l'app sur une base de données (Supabase)
 - [ ] Nom de domaine `horecrew.be`
 - [ ] Site de production sous WordPress (voir [docs/production-wordpress.md](docs/production-wordpress.md))
 - [ ] Paiement Bancontact réel via Mollie

@@ -1,0 +1,19 @@
+{
+  "_info": "Offres de démonstration (fictives). age_h = ancienneté en heures au chargement. En production, ce fichier sera remplacé par la base de données (champ publiee_le au format ISO).",
+  "offres": [
+    {"id": 14, "titre": "Runner événement", "etablissement": "Atomium Events Traiteur", "ville": "Bruxelles", "contrat": "Extra", "horaire": "Soir", "salaire": "17 €", "unite": "h", "age_h": 3, "urgence": "Ce soir · 18 h – 1 h", "expire_h": 72},
+    {"id": 1, "titre": "Chef de partie", "etablissement": "Brasserie Le Tram 92", "ville": "Bruxelles", "contrat": "CDI", "horaire": "Coupé", "salaire": "2 650 – 2 950 €", "unite": "mois", "age_h": 5, "urgence": "Urgent · ce soir"},
+    {"id": 2, "titre": "Serveur·euse extra", "etablissement": "Zoute Beach Club", "ville": "Knokke", "contrat": "Extra", "horaire": "Week-end", "salaire": "16,50 €", "unite": "h", "age_h": 9, "urgence": "Ce week-end", "expire_h": 72},
+    {"id": 13, "titre": "Sous-chef", "etablissement": "Bistro Eilandje", "ville": "Anvers", "contrat": "CDI", "horaire": "Coupé", "salaire": "3 100 €", "unite": "mois", "age_h": 14},
+    {"id": 3, "titre": "Commis de cuisine", "etablissement": "Le Comptoir de la Batte", "ville": "Liège", "contrat": "CDD", "horaire": "Continu", "salaire": "2 210 €", "unite": "mois", "age_h": 20},
+    {"id": 4, "titre": "Barman / Barmaid", "etablissement": "De Ketel", "ville": "Gand", "contrat": "Flexi-job", "horaire": "Soir", "salaire": "14,80 € net", "unite": "h", "age_h": 30},
+    {"id": 5, "titre": "Plongeur·euse", "etablissement": "Restaurant L'Écluse", "ville": "Namur", "contrat": "Étudiant", "horaire": "Soir", "salaire": "13,10 €", "unite": "h", "age_h": 34},
+    {"id": 6, "titre": "Réceptionniste de nuit", "etablissement": "Hotel Scheldezicht", "ville": "Anvers", "contrat": "CDI", "horaire": "Nuit", "salaire": "2 480 €", "unite": "mois", "age_h": 50},
+    {"id": 7, "titre": "Chef de cuisine", "etablissement": "Auberge du Vieux Moulin", "ville": "Durbuy", "contrat": "CDI", "horaire": "Coupé", "salaire": "3 400 – 3 900 €", "unite": "mois", "age_h": 60},
+    {"id": 8, "titre": "Manager de salle", "etablissement": "Grand-Place 7", "ville": "Mons", "contrat": "CDI", "horaire": "Coupé", "salaire": "3 050 €", "unite": "mois", "age_h": 74},
+    {"id": 9, "titre": "Pizzaiolo", "etablissement": "Pizzeria Sambre", "ville": "Charleroi", "contrat": "CDI", "horaire": "Soir", "salaire": "2 400 €", "unite": "mois", "age_h": 80},
+    {"id": 10, "titre": "Serveur·euse saison", "etablissement": "Zeedijk Brasserie", "ville": "Ostende", "contrat": "CDD", "horaire": "Continu", "salaire": "15,20 €", "unite": "h", "age_h": 96},
+    {"id": 11, "titre": "Barista", "etablissement": "Café Grand-Rue", "ville": "Louvain-la-Neuve", "contrat": "Étudiant", "horaire": "Continu", "salaire": "12,90 €", "unite": "h", "age_h": 110},
+    {"id": 12, "titre": "Valet / Femme de chambre", "etablissement": "Hôtel Louise 210", "ville": "Bruxelles", "contrat": "CDI", "horaire": "Continu", "salaire": "2 150 €", "unite": "mois", "age_h": 130}
+  ]
+}

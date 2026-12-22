@@ -1,0 +1,101 @@
+/* Horecrew mobile - fil d'offres en deux onglets (Emplois / Extras & urgences) */
+:root {
+  --bg: #FBF6EE; --surface: #FFFFFF; --surface-2: #F4ECDF; --line: #E6DACA;
+  --ink: #1D1A17; --ink-2: #5A5048; --muted: #7A6E63;
+  --accent: #C4431C; --accent-hover: #A93815; --logo: #E4572E; --on-accent: #FFFFFF;
+  --wa: #1F7A45; --sage-soft: #E3ECE2; --sage-ink: #3E5A44;
+  --tab-on: #1D1A17; --tab-on-extra: #C4431C; --focus: #1D5FD1;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171411; --surface: #211D19; --surface-2: #2A2520; --line: #3A332C;
+    --ink: #F4EDE3; --ink-2: #CFC3B5; --muted: #A99C8E;
+    --accent: #F0794F; --accent-hover: #F59372; --on-accent: #1A1512;
+    --sage-soft: #22302A; --sage-ink: #A3C2A8;
+    --tab-on: #F4EDE3; --tab-on-extra: #F0794F; --focus: #8AB4FF;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+a { color: var(--accent); }
+
+/* En-tête fixe avec onglets */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+  display: grid; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 32px; height: 32px; border-radius: 10px; background: var(--logo); display: grid; place-items: center; flex: none; }
+.logo svg { width: 19px; height: 19px; }
+.brand h1 { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-2); }
+.tab {
+  min-height: 52px; border: 0; border-radius: 11px; padding: 4px 6px;
+  background: transparent; color: var(--ink-2); font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  transition: background .15s, color .15s;
+}
+.tab-name { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.tab-sub { font-size: 11px; font-weight: 700; opacity: .85; }
+.tab[aria-selected="true"] { background: var(--tab-on); color: var(--bg); box-shadow: 0 1px 3px rgba(60, 40, 20, .18); }
+.tab[data-tab="extras"][aria-selected="true"] { background: var(--tab-on-extra); color: var(--on-accent); }
+
+/* Fil d'offres */
+.feed {
+  max-width: 640px; margin: 0 auto;
+  padding: 14px max(14px, env(safe-area-inset-right, 0px)) 8px max(14px, env(safe-area-inset-left, 0px));
+  display: grid; gap: 10px;
+}
+.day { margin: 10px 4px 0; font-family: var(--f-display); font-weight: 650; font-size: 18px; }
+.day:first-child { margin-top: 2px; }
+
+.job {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px; display: grid; gap: 10px;
+}
+.job.is-urgent { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.job-head { display: flex; gap: 12px; align-items: flex-start; }
+.job-main { flex: 1; min-width: 0; }
+.job h2 { margin: 0; font-family: var(--f-display); font-weight: 650; font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.job .co { margin: 3px 0 0; font-size: 13px; color: var(--ink-2); }
+.job .ago { flex: none; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pay { font-weight: 800; font-size: 15px; margin-right: 4px; white-space: nowrap; }
+.tag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); color: var(--ink-2); }
+.tag.stable { background: var(--sage-soft); color: var(--sage-ink); }
+.tag.urgent { background: var(--accent); color: var(--on-accent); }
+.actions { display: grid; grid-template-columns: 1fr 48px; gap: 8px; }
+.btn {
+  min-height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 15px; text-decoration: none;
+}
+.btn-apply { background: var(--accent); color: var(--on-accent); }
+.btn-apply:active { background: var(--accent-hover); }
+.btn-wa { background: var(--wa); color: #FFFFFF; }
+.btn-wa svg { width: 22px; height: 22px; }
+
+.state { margin: 24px 8px; text-align: center; color: var(--ink-2); }
+.end { margin: 14px 8px 4px; text-align: center; font-size: 13px; color: var(--muted); }
+
+.foot {
+  max-width: 640px; margin: 0 auto;
+  padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  text-align: center; font-size: 12px; color: var(--muted);
+}
+.foot p { margin: 4px 0; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
