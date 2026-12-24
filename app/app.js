@@ -48,7 +48,7 @@
   }
 
   function payText(o) {
-    return o.unite === "h" ? o.salaire + "/h" : o.salaire + "/mois";
+    return o.salaire + ({ h: "/h", mois: "/mois", prestation: " / prestation" }[o.unite] || "");
   }
 
   function waLink(o) {

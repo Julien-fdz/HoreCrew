@@ -1,75 +1,408 @@
 {
   "_info": "Offres de démonstration (fictives). age_h = ancienneté en heures au chargement. En production, ce fichier sera remplacé par la base de données (champ publiee_le au format ISO).",
   "offres": [
-    {"id": 14, "titre": "Runner événement", "etablissement": "Atomium Events Traiteur", "ville": "Bruxelles", "contrat": "Extra", "horaire": "Soir", "salaire": "17 €", "unite": "h", "age_h": 3, "urgence": "Ce soir · 18 h – 1 h", "expire_h": 72,
-      "debut": "Ce soir, 18 h", "description": "Réception de 400 personnes ce soir. Nous cherchons des runners pour épauler l'équipe de service.",
-      "missions": ["Débarrasser les tables et les buffets", "Réassortir les buffets pendant la soirée", "Aider au rangement en fin d'événement"],
-      "profil": ["Aucune expérience exigée", "Tenue noire (pantalon, chemise ou t-shirt)", "Dynamique et ponctuel·le"],
-      "avantages": ["Repas offert", "Paiement à la prestation", "Possibilité d'autres événements"]},
-    {"id": 1, "titre": "Chef de partie", "etablissement": "Brasserie Le Tram 92", "ville": "Bruxelles", "contrat": "CDI", "horaire": "Coupé", "salaire": "2 650 – 2 950 €", "unite": "mois", "age_h": 5, "urgence": "Urgent · ce soir",
-      "debut": "Dès cette semaine", "description": "Brasserie de 90 couverts à Ixelles, cuisine belge de saison. Nous renforçons la brigade dès cette semaine.",
-      "missions": ["Tenir le poste chaud (garnitures, sauces)", "Mise en place et respect des normes HACCP", "Épauler le sous-chef pendant le coup de feu"],
-      "profil": ["2 ans d'expérience en brasserie", "Français ou néerlandais", "Disponible 5 jours sur 7, 2 dimanches par mois"],
-      "avantages": ["CDI temps plein, 38 h/semaine", "Pourboires partagés", "Repas du personnel"]},
-    {"id": 2, "titre": "Serveur·euse extra", "etablissement": "Zoute Beach Club", "ville": "Knokke", "contrat": "Extra", "horaire": "Week-end", "salaire": "16,50 €", "unite": "h", "age_h": 9, "urgence": "Ce week-end", "expire_h": 72,
-      "debut": "Samedi", "description": "Terrasse sur la plage, 140 places. Renfort pour samedi et dimanche, avec possibilité de prolonger toute la saison.",
-      "missions": ["Service en terrasse", "Prise de commande sur tablette", "Encaissement"],
-      "profil": ["Expérience en service", "Néerlandais apprécié", "Bonne résistance au rythme"],
-      "avantages": ["Pourboires", "Logement possible", "Prolongation pour la saison"]},
-    {"id": 13, "titre": "Sous-chef", "etablissement": "Bistro Eilandje", "ville": "Anvers", "contrat": "CDI", "horaire": "Coupé", "salaire": "3 100 €", "unite": "mois", "age_h": 14,
-      "debut": "Janvier", "description": "Bistro moderne de 60 couverts. Le chef cherche son bras droit.",
-      "missions": ["Remplacer le chef en son absence", "Encadrer 3 commis", "Participer à l'élaboration de la carte"],
-      "profil": ["3 ans en cuisine, dont 1 an comme second", "Néerlandais courant", "Sens de l'organisation"],
-      "avantages": ["CDI temps plein", "Fermé le dimanche et le lundi", "Évolution possible"]},
-    {"id": 3, "titre": "Commis de cuisine", "etablissement": "Le Comptoir de la Batte", "ville": "Liège", "contrat": "CDD", "horaire": "Continu", "salaire": "2 210 €", "unite": "mois", "age_h": 20,
-      "debut": "Dès que possible", "description": "Bistrot du marché de la Batte. CDD de 6 mois avec perspective de CDI.",
-      "missions": ["Préparations froides et desserts", "Plonge de la batterie en fin de service", "Réception des marchandises"],
-      "profil": ["Débutant motivé accepté", "Formation hôtelière appréciée"],
-      "avantages": ["CDD 6 mois, puis CDI possible", "Horaire continu, soirées libres", "Formation sur le poste"]},
-    {"id": 4, "titre": "Barman / Barmaid", "etablissement": "De Ketel", "ville": "Gand", "contrat": "Flexi-job", "horaire": "Soir", "salaire": "14,80 € net", "unite": "h", "age_h": 30,
-      "debut": "Dès que possible", "description": "Bar à cocktails près du Korenmarkt. 3 à 4 soirs par semaine en flexi-job.",
-      "missions": ["Cocktails classiques et cocktails maison", "Gestion de la caisse", "Ouverture et fermeture du bar"],
-      "profil": ["1 an de bar minimum", "Néerlandais et anglais", "Statut flexi-job"],
-      "avantages": ["Salaire net (flexi-job)", "Pourboires", "Planning à la semaine"]},
-    {"id": 5, "titre": "Plongeur·euse", "etablissement": "Restaurant L'Écluse", "ville": "Namur", "contrat": "Étudiant", "horaire": "Soir", "salaire": "13,10 €", "unite": "h", "age_h": 34,
-      "debut": "Jeudi", "description": "Restaurant gastronomique au bord de la Meuse. Jobiste du jeudi au samedi soir.",
-      "missions": ["Plonge de la vaisselle et de la batterie", "Nettoyage de la cuisine en fin de service"],
-      "profil": ["Statut étudiant", "Ponctuel·le"],
-      "avantages": ["Horaires compatibles avec les cours", "Repas du soir offert"]},
-    {"id": 6, "titre": "Réceptionniste de nuit", "etablissement": "Hotel Scheldezicht", "ville": "Anvers", "contrat": "CDI", "horaire": "Nuit", "salaire": "2 480 €", "unite": "mois", "age_h": 50,
-      "debut": "Février", "description": "Hôtel 4 étoiles de 82 chambres sur les quais de l'Escaut.",
-      "missions": ["Check-in tardifs et check-out matinaux", "Audit de nuit", "Sécurité de l'établissement"],
-      "profil": ["Néerlandais, anglais et français", "Expérience Opera ou Mews appréciée"],
-      "avantages": ["Primes de nuit", "CDI temps plein", "Parking gratuit"]},
-    {"id": 7, "titre": "Chef de cuisine", "etablissement": "Auberge du Vieux Moulin", "ville": "Durbuy", "contrat": "CDI", "horaire": "Coupé", "salaire": "3 400 – 3 900 €", "unite": "mois", "age_h": 60,
-      "debut": "Mars", "description": "Auberge de 50 couverts et 12 chambres. Cuisine de terroir ardennais, carte courte.",
-      "missions": ["Diriger une brigade de 4 personnes", "Élaborer la carte et gérer le food cost", "Commandes et relations avec les producteurs"],
-      "profil": ["5 ans d'expérience, dont 2 comme chef", "Goût pour les produits locaux"],
-      "avantages": ["Logement de fonction possible", "Liberté sur la carte", "CDI temps plein"]},
-    {"id": 8, "titre": "Manager de salle", "etablissement": "Grand-Place 7", "ville": "Mons", "contrat": "CDI", "horaire": "Coupé", "salaire": "3 050 €", "unite": "mois", "age_h": 74,
-      "debut": "Dès que possible", "description": "Restaurant-brasserie de 120 couverts sur la Grand-Place.",
-      "missions": ["Encadrer 8 serveurs", "Planning et caisse", "Accueil des groupes"],
-      "profil": ["3 ans comme responsable de salle", "Bilingue FR/NL apprécié"],
-      "avantages": ["CDI temps plein", "Prime sur objectifs", "Repas du personnel"]},
-    {"id": 9, "titre": "Pizzaiolo", "etablissement": "Pizzeria Sambre", "ville": "Charleroi", "contrat": "CDI", "horaire": "Soir", "salaire": "2 400 €", "unite": "mois", "age_h": 80,
-      "debut": "Dès que possible", "description": "Pizzeria napolitaine avec four à bois. 5 soirs par semaine.",
-      "missions": ["Préparation des pâtons", "Cuisson au four à bois"],
-      "profil": ["Expérience du four à bois exigée"],
-      "avantages": ["CDI", "Journées libres", "Pizza offerte"]},
-    {"id": 10, "titre": "Serveur·euse saison", "etablissement": "Zeedijk Brasserie", "ville": "Ostende", "contrat": "CDD", "horaire": "Continu", "salaire": "15,20 €", "unite": "h", "age_h": 96,
-      "debut": "Avril", "description": "Brasserie sur la digue de mer. Contrat d'avril à septembre.",
-      "missions": ["Service en salle et en terrasse", "Préparation des boissons"],
-      "profil": ["Néerlandais exigé", "Disponible les week-ends"],
-      "avantages": ["Logement possible", "Pourboires", "Contrat de 6 mois"]},
-    {"id": 11, "titre": "Barista", "etablissement": "Café Grand-Rue", "ville": "Louvain-la-Neuve", "contrat": "Étudiant", "horaire": "Continu", "salaire": "12,90 €", "unite": "h", "age_h": 110,
-      "debut": "Dès que possible", "description": "Coffee-shop de spécialité au centre. Horaires adaptés aux cours.",
-      "missions": ["Espresso et latte art", "Vente au comptoir"],
-      "profil": ["Statut étudiant"],
-      "avantages": ["Formation barista offerte", "Horaires adaptés aux cours"]},
-    {"id": 12, "titre": "Valet / Femme de chambre", "etablissement": "Hôtel Louise 210", "ville": "Bruxelles", "contrat": "CDI", "horaire": "Continu", "salaire": "2 150 €", "unite": "mois", "age_h": 130,
-      "debut": "Dès que possible", "description": "Boutique-hôtel de 40 chambres avenue Louise. Horaire de jour, 38 h.",
-      "missions": ["Remise en état des chambres", "Contrôle du minibar"],
-      "profil": ["Expérience en hôtellerie appréciée"],
-      "avantages": ["Horaire de jour", "CDI temps plein", "Soirées et nuits libres"]}
+    {
+      "id": 14,
+      "titre": "Runner événement",
+      "etablissement": "Atomium Events Traiteur",
+      "ville": "Bruxelles",
+      "contrat": "Extra",
+      "horaire": "Soir",
+      "salaire": "17 €",
+      "unite": "h",
+      "age_h": 3,
+      "urgence": "Ce soir · 18 h – 1 h",
+      "expire_h": 72,
+      "debut": "Ce soir, 18 h",
+      "description": "Réception de 400 personnes ce soir. Nous cherchons des runners pour épauler l'équipe de service.",
+      "missions": [
+        "Débarrasser les tables et les buffets",
+        "Réassortir les buffets pendant la soirée",
+        "Aider au rangement en fin d'événement"
+      ],
+      "profil": [
+        "Aucune expérience exigée",
+        "Tenue noire (pantalon, chemise ou t-shirt)",
+        "Dynamique et ponctuel·le"
+      ],
+      "avantages": [
+        "Repas offert",
+        "Paiement à la prestation",
+        "Possibilité d'autres événements"
+      ]
+    },
+    {
+      "id": 1,
+      "titre": "Chef de partie",
+      "etablissement": "Brasserie Le Tram 92",
+      "ville": "Bruxelles",
+      "contrat": "CDI",
+      "horaire": "Coupé",
+      "salaire": "2 650 – 2 950 €",
+      "unite": "mois",
+      "age_h": 5,
+      "urgence": "Urgent · ce soir",
+      "debut": "Dès cette semaine",
+      "description": "Brasserie de 90 couverts à Ixelles, cuisine belge de saison. Nous renforçons la brigade dès cette semaine.",
+      "missions": [
+        "Tenir le poste chaud (garnitures, sauces)",
+        "Mise en place et respect des normes HACCP",
+        "Épauler le sous-chef pendant le coup de feu"
+      ],
+      "profil": [
+        "2 ans d'expérience en brasserie",
+        "Français ou néerlandais",
+        "Disponible 5 jours sur 7, 2 dimanches par mois"
+      ],
+      "avantages": [
+        "CDI temps plein, 38 h/semaine",
+        "Pourboires partagés",
+        "Repas du personnel"
+      ]
+    },
+    {
+      "id": 2,
+      "titre": "Serveur·euse extra",
+      "etablissement": "Zoute Beach Club",
+      "ville": "Knokke",
+      "contrat": "Extra",
+      "horaire": "Week-end",
+      "salaire": "16,50 €",
+      "unite": "h",
+      "age_h": 9,
+      "urgence": "Ce week-end",
+      "expire_h": 72,
+      "debut": "Samedi",
+      "description": "Terrasse sur la plage, 140 places. Renfort pour samedi et dimanche, avec possibilité de prolonger toute la saison.",
+      "missions": [
+        "Service en terrasse",
+        "Prise de commande sur tablette",
+        "Encaissement"
+      ],
+      "profil": [
+        "Expérience en service",
+        "Néerlandais apprécié",
+        "Bonne résistance au rythme"
+      ],
+      "avantages": [
+        "Pourboires",
+        "Logement possible",
+        "Prolongation pour la saison"
+      ]
+    },
+    {
+      "id": 13,
+      "titre": "Sous-chef",
+      "etablissement": "Bistro Eilandje",
+      "ville": "Anvers",
+      "contrat": "CDI",
+      "horaire": "Coupé",
+      "salaire": "3 100 €",
+      "unite": "mois",
+      "age_h": 14,
+      "debut": "Janvier",
+      "description": "Bistro moderne de 60 couverts. Le chef cherche son bras droit.",
+      "missions": [
+        "Remplacer le chef en son absence",
+        "Encadrer 3 commis",
+        "Participer à l'élaboration de la carte"
+      ],
+      "profil": [
+        "3 ans en cuisine, dont 1 an comme second",
+        "Néerlandais courant",
+        "Sens de l'organisation"
+      ],
+      "avantages": [
+        "CDI temps plein",
+        "Fermé le dimanche et le lundi",
+        "Évolution possible"
+      ]
+    },
+    {
+      "id": 3,
+      "titre": "Commis de cuisine",
+      "etablissement": "Le Comptoir de la Batte",
+      "ville": "Liège",
+      "contrat": "CDD",
+      "horaire": "Continu",
+      "salaire": "2 210 €",
+      "unite": "mois",
+      "age_h": 20,
+      "debut": "Dès que possible",
+      "description": "Bistrot du marché de la Batte. CDD de 6 mois avec perspective de CDI.",
+      "missions": [
+        "Préparations froides et desserts",
+        "Plonge de la batterie en fin de service",
+        "Réception des marchandises"
+      ],
+      "profil": [
+        "Débutant motivé accepté",
+        "Formation hôtelière appréciée"
+      ],
+      "avantages": [
+        "CDD 6 mois, puis CDI possible",
+        "Horaire continu, soirées libres",
+        "Formation sur le poste"
+      ]
+    },
+    {
+      "id": 15,
+      "titre": "Chef traiteur indépendant·e",
+      "etablissement": "Saveurs & Réceptions",
+      "ville": "Namur",
+      "contrat": "Indépendant",
+      "horaire": "Week-end",
+      "salaire": "350 €",
+      "unite": "prestation",
+      "age_h": 26,
+      "debut": "Samedi",
+      "description": "Traiteur pour mariages et réceptions d'entreprise. Nous cherchons des chefs indépendants pour nos événements du week-end.",
+      "missions": [
+        "Préparer les buffets et les plats chauds sur place",
+        "Encadrer 2 commis pendant l'événement"
+      ],
+      "profil": [
+        "Statut d'indépendant (numéro BCE)",
+        "3 ans d'expérience en cuisine, idéalement en traiteur"
+      ],
+      "avantages": [
+        "Prestations régulières",
+        "Matériel fourni"
+      ]
+    },
+    {
+      "id": 4,
+      "titre": "Barman / Barmaid",
+      "etablissement": "De Ketel",
+      "ville": "Gand",
+      "contrat": "Flexi-job",
+      "horaire": "Soir",
+      "salaire": "14,80 € net",
+      "unite": "h",
+      "age_h": 30,
+      "debut": "Dès que possible",
+      "description": "Bar à cocktails près du Korenmarkt. 3 à 4 soirs par semaine en flexi-job.",
+      "missions": [
+        "Cocktails classiques et cocktails maison",
+        "Gestion de la caisse",
+        "Ouverture et fermeture du bar"
+      ],
+      "profil": [
+        "1 an de bar minimum",
+        "Néerlandais et anglais",
+        "Statut flexi-job"
+      ],
+      "avantages": [
+        "Salaire net (flexi-job)",
+        "Pourboires",
+        "Planning à la semaine"
+      ]
+    },
+    {
+      "id": 5,
+      "titre": "Plongeur·euse",
+      "etablissement": "Restaurant L'Écluse",
+      "ville": "Namur",
+      "contrat": "Étudiant",
+      "horaire": "Soir",
+      "salaire": "13,10 €",
+      "unite": "h",
+      "age_h": 34,
+      "debut": "Jeudi",
+      "description": "Restaurant gastronomique au bord de la Meuse. Jobiste du jeudi au samedi soir.",
+      "missions": [
+        "Plonge de la vaisselle et de la batterie",
+        "Nettoyage de la cuisine en fin de service"
+      ],
+      "profil": [
+        "Statut étudiant",
+        "Ponctuel·le"
+      ],
+      "avantages": [
+        "Horaires compatibles avec les cours",
+        "Repas du soir offert"
+      ]
+    },
+    {
+      "id": 6,
+      "titre": "Réceptionniste de nuit",
+      "etablissement": "Hotel Scheldezicht",
+      "ville": "Anvers",
+      "contrat": "CDI",
+      "horaire": "Nuit",
+      "salaire": "2 480 €",
+      "unite": "mois",
+      "age_h": 50,
+      "debut": "Février",
+      "description": "Hôtel 4 étoiles de 82 chambres sur les quais de l'Escaut.",
+      "missions": [
+        "Check-in tardifs et check-out matinaux",
+        "Audit de nuit",
+        "Sécurité de l'établissement"
+      ],
+      "profil": [
+        "Néerlandais, anglais et français",
+        "Expérience Opera ou Mews appréciée"
+      ],
+      "avantages": [
+        "Primes de nuit",
+        "CDI temps plein",
+        "Parking gratuit"
+      ]
+    },
+    {
+      "id": 7,
+      "titre": "Chef de cuisine",
+      "etablissement": "Auberge du Vieux Moulin",
+      "ville": "Durbuy",
+      "contrat": "CDI",
+      "horaire": "Coupé",
+      "salaire": "3 400 – 3 900 €",
+      "unite": "mois",
+      "age_h": 60,
+      "debut": "Mars",
+      "description": "Auberge de 50 couverts et 12 chambres. Cuisine de terroir ardennais, carte courte.",
+      "missions": [
+        "Diriger une brigade de 4 personnes",
+        "Élaborer la carte et gérer le food cost",
+        "Commandes et relations avec les producteurs"
+      ],
+      "profil": [
+        "5 ans d'expérience, dont 2 comme chef",
+        "Goût pour les produits locaux"
+      ],
+      "avantages": [
+        "Logement de fonction possible",
+        "Liberté sur la carte",
+        "CDI temps plein"
+      ]
+    },
+    {
+      "id": 8,
+      "titre": "Manager de salle",
+      "etablissement": "Grand-Place 7",
+      "ville": "Mons",
+      "contrat": "CDI",
+      "horaire": "Coupé",
+      "salaire": "3 050 €",
+      "unite": "mois",
+      "age_h": 74,
+      "debut": "Dès que possible",
+      "description": "Restaurant-brasserie de 120 couverts sur la Grand-Place.",
+      "missions": [
+        "Encadrer 8 serveurs",
+        "Planning et caisse",
+        "Accueil des groupes"
+      ],
+      "profil": [
+        "3 ans comme responsable de salle",
+        "Bilingue FR/NL apprécié"
+      ],
+      "avantages": [
+        "CDI temps plein",
+        "Prime sur objectifs",
+        "Repas du personnel"
+      ]
+    },
+    {
+      "id": 9,
+      "titre": "Pizzaiolo",
+      "etablissement": "Pizzeria Sambre",
+      "ville": "Charleroi",
+      "contrat": "CDI",
+      "horaire": "Soir",
+      "salaire": "2 400 €",
+      "unite": "mois",
+      "age_h": 80,
+      "debut": "Dès que possible",
+      "description": "Pizzeria napolitaine avec four à bois. 5 soirs par semaine.",
+      "missions": [
+        "Préparation des pâtons",
+        "Cuisson au four à bois"
+      ],
+      "profil": [
+        "Expérience du four à bois exigée"
+      ],
+      "avantages": [
+        "CDI",
+        "Journées libres",
+        "Pizza offerte"
+      ]
+    },
+    {
+      "id": 10,
+      "titre": "Serveur·euse saison",
+      "etablissement": "Zeedijk Brasserie",
+      "ville": "Ostende",
+      "contrat": "CDD",
+      "horaire": "Continu",
+      "salaire": "15,20 €",
+      "unite": "h",
+      "age_h": 96,
+      "debut": "Avril",
+      "description": "Brasserie sur la digue de mer. Contrat d'avril à septembre.",
+      "missions": [
+        "Service en salle et en terrasse",
+        "Préparation des boissons"
+      ],
+      "profil": [
+        "Néerlandais exigé",
+        "Disponible les week-ends"
+      ],
+      "avantages": [
+        "Logement possible",
+        "Pourboires",
+        "Contrat de 6 mois"
+      ]
+    },
+    {
+      "id": 11,
+      "titre": "Barista",
+      "etablissement": "Café Grand-Rue",
+      "ville": "Louvain-la-Neuve",
+      "contrat": "Étudiant",
+      "horaire": "Continu",
+      "salaire": "12,90 €",
+      "unite": "h",
+      "age_h": 110,
+      "debut": "Dès que possible",
+      "description": "Coffee-shop de spécialité au centre. Horaires adaptés aux cours.",
+      "missions": [
+        "Espresso et latte art",
+        "Vente au comptoir"
+      ],
+      "profil": [
+        "Statut étudiant"
+      ],
+      "avantages": [
+        "Formation barista offerte",
+        "Horaires adaptés aux cours"
+      ]
+    },
+    {
+      "id": 12,
+      "titre": "Valet / Femme de chambre",
+      "etablissement": "Hôtel Louise 210",
+      "ville": "Bruxelles",
+      "contrat": "CDI",
+      "horaire": "Continu",
+      "salaire": "2 150 €",
+      "unite": "mois",
+      "age_h": 130,
+      "debut": "Dès que possible",
+      "description": "Boutique-hôtel de 40 chambres avenue Louise. Horaire de jour, 38 h.",
+      "missions": [
+        "Remise en état des chambres",
+        "Contrôle du minibar"
+      ],
+      "profil": [
+        "Expérience en hôtellerie appréciée"
+      ],
+      "avantages": [
+        "Horaire de jour",
+        "CDI temps plein",
+        "Soirées et nuits libres"
+      ]
+    }
   ]
 }
