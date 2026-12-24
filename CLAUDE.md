@@ -18,6 +18,9 @@ Ce fichier donne le contexte du projet à toute nouvelle session de Claude (ou �
 | 2026-12-22 | Flexi-jobs et jobs étudiants classés avec les extras. Un CDI urgent reste dans les emplois, avec un badge Urgent. |
 | 2026-12-24 | Méthode Git : une branche par fonctionnalité, Pull Request vers `main`, versions taguées (voir `docs/methode-de-travail.md`). |
 | 2026-12-24 | Compte GitHub renommé `luffy-AI-21` → `Julien-fdz`. Projet : à terme dans une organisation au nom de la future société ; l'adresse définitive sera horecrew.be. |
+| 2026-12-24 | **Lancement gratuit jusqu'au 30 juin 2027** (constante `FREE_UNTIL`). Compte employeur obligatoire, annonces vérifiées. Shortlist retirée pendant le lancement. |
+| 2026-12-24 | Modèle payant ensuite : **packs de crédits** (ex. 1 crédit = annonce classique, 5 crédits = annonce express). Voir `docs/modele-economique.md`. |
+| 2026-12-24 | Ordre des chantiers : Supabase, domaine, pages légales, lancement. Mollie à la fin de la période gratuite. |
 
 ## Règles de travail
 
