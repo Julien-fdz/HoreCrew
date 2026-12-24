@@ -5,9 +5,9 @@ Ce fichier donne le contexte du projet à toute nouvelle session de Claude (ou �
 ## Le projet
 
 **Horecrew** : site d'emploi 100 % Horeca pour la Belgique francophone (Bruxelles, Wallonie). Slogan : « Le job Horeca, en 30 secondes. »
-- Propriétaire : luffy-AI-21 (débutant sur GitHub : toujours expliquer simplement, en français).
+- Propriétaire : Julien-fdz (anciennement luffy-AI-21) (débutant sur GitHub : toujours expliquer simplement, en français).
 - Statut : prototype en ligne, offres fictives, `noindex`.
-- Site : https://luffy-ai-21.github.io/HoreCrew/ · App : https://luffy-ai-21.github.io/HoreCrew/app/
+- Site : https://julien-fdz.github.io/HoreCrew/ · App : https://julien-fdz.github.io/HoreCrew/app/
 
 ## Décisions prises
 
@@ -17,6 +17,7 @@ Ce fichier donne le contexte du projet à toute nouvelle session de Claude (ou �
 | 2026-12-22 | App mobile : variante **A1**, deux onglets (Emplois CDI/CDD · Extras & urgences = Extra, Flexi-job, Étudiant), sans recherche, ordre chronologique. |
 | 2026-12-22 | Flexi-jobs et jobs étudiants classés avec les extras. Un CDI urgent reste dans les emplois, avec un badge Urgent. |
 | 2026-12-24 | Méthode Git : une branche par fonctionnalité, Pull Request vers `main`, versions taguées (voir `docs/methode-de-travail.md`). |
+| 2026-12-24 | Compte GitHub renommé `luffy-AI-21` → `Julien-fdz`. Projet : à terme dans une organisation au nom de la future société ; l'adresse définitive sera horecrew.be. |
 
 ## Règles de travail
 
