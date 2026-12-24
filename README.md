@@ -2,12 +2,12 @@
 
 **Le job Horeca, en 30 secondes.** Site d'emploi 100 % Horeca pour la Belgique francophone (Bruxelles et Wallonie).
 
-[![Site en ligne](https://img.shields.io/badge/démo-en_ligne-C4431C)](https://luffy-ai-21.github.io/HoreCrew/)
-[![Vérifications](https://github.com/luffy-AI-21/HoreCrew/actions/workflows/ci.yml/badge.svg)](https://github.com/luffy-AI-21/HoreCrew/actions/workflows/ci.yml)
+[![Site en ligne](https://img.shields.io/badge/démo-en_ligne-C4431C)](https://julien-fdz.github.io/HoreCrew/)
+[![Vérifications](https://github.com/Julien-fdz/HoreCrew/actions/workflows/ci.yml/badge.svg)](https://github.com/Julien-fdz/HoreCrew/actions/workflows/ci.yml)
 ![Statut](https://img.shields.io/badge/statut-prototype-8A5A00)
 
-👉 **Démo : https://luffy-ai-21.github.io/HoreCrew/**
-📱 **App mobile : https://luffy-ai-21.github.io/HoreCrew/app/** (à ajouter à l'écran d'accueil du téléphone)
+👉 **Démo : https://julien-fdz.github.io/HoreCrew/**
+📱 **App mobile : https://julien-fdz.github.io/HoreCrew/app/** (à ajouter à l'écran d'accueil du téléphone)
 
 > **Prototype de démonstration.** Les offres, les établissements et les paiements sont fictifs. Rien n'est enregistré : tout disparaît quand on recharge la page. Le site est volontairement exclu des moteurs de recherche (`noindex`).
 
