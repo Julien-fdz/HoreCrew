@@ -181,11 +181,6 @@ function viewHome(){
     </div>
   </div></section>
   <div class="wrap board">
-    <aside class="filters" aria-label="Filtres">
-      <label for="fContract">${t("contract")}<select id="fContract"><option value="">${t("any")}</option>${CONTRACTS.map(c=>`<option${F.contract===c?" selected":""}>${c}</option>`).join("")}</select></label>
-      <label for="fSchedule">${t("schedule")}<select id="fSchedule"><option value="">${t("any")}</option>${Object.entries(SCHEDULES).map(([k,v])=>`<option value="${k}"${F.schedule===k?" selected":""}>${v}</option>`).join("")}</select></label>
-      <button type="button" class="reset" id="resetF">${t("reset")}</button>
-    </aside>
     <section aria-labelledby="listTitle" style="display:grid;gap:14px;min-width:0">
       <div class="list-head"><h2 id="listTitle">${t("latest")}</h2><span id="resCount" aria-live="polite"></span></div>
       <ul class="jobs" id="jobList"></ul>
@@ -212,9 +207,6 @@ function bindHome(){
     renderList();}));
   $("#urgentChip").addEventListener("click",e=>{F.urgent=!F.urgent;e.currentTarget.setAttribute("aria-pressed",F.urgent);renderList();});
   $("#x72Chip").addEventListener("click",e=>{F.x72=!F.x72;e.currentTarget.setAttribute("aria-pressed",F.x72);renderList();});
-  $("#fContract").addEventListener("change",e=>{F.contract=e.target.value;renderList();});
-  $("#fSchedule").addEventListener("change",e=>{F.schedule=e.target.value;renderList();});
-  $("#resetF").addEventListener("click",resetFilters);
 }
 function waLink(j){return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Bonjour, je souhaite postuler pour "${j.title}" chez ${j.company} (${j.city}), vu sur ${BRAND}.`)}`;}
 

@@ -1,5 +1,5 @@
 /* Horecrew - feuille de style de la maquette */
-/* Layout: sticky top bar + content column (max 1120px); mobile = fixed bottom tab bar; desktop = filters sidebar + list */
+/* Layout: sticky top bar + content column (max 1120px); mobile = fixed bottom tab bar; desktop = full-width list */
 :root{
   --bg:#FBF6EE; --surface:#FFFFFF; --surface-2:#F4ECDF; --line:#E6DACA;
   --ink:#1D1A17; --ink-2:#5A5048; --muted:#7A6E63;
@@ -98,10 +98,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Listing */
 .board{display:grid;gap:20px;padding-block:20px 32px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.filters label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
-.filters select{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;font-size:.95rem;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);width:100%}
-.filters .reset{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--accent);font-weight:700;min-height:44px;cursor:pointer;padding:0;text-decoration:underline}
 .list-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .list-head h2{font-size:1.35rem}
 .list-head span{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
@@ -296,8 +292,6 @@ footer nav a{color:var(--ink-2);min-height:44px;display:inline-flex;align-items:
   .bnav{display:none}
   .topnav{display:flex}
   .top .top-cta{display:inline-flex}
-  .board{grid-template-columns:260px minmax(0,1fr);align-items:start}
-  .filters{grid-template-columns:1fr;position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
   .hero .wrap{padding-block:44px 30px}
   .detail-grid{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
   .side-box{position:sticky;top:84px}

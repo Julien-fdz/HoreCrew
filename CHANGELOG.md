@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.3] - 2026-12-24
+
+### Supprimé
+- Bloc de filtres « Contrat / Horaire » à côté des offres : la liste prend toute la largeur. Les puces au-dessus des offres restent disponibles pour filtrer.
+
 ## [0.4.2] - 2026-12-24
 
 ### Corrigé
