@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.1] - 2026-12-24
+
+### Ajouté
+- Photo de la page d'accueil (serveuse et chef au passe), créée sur Canva, en WebP léger.
+
 ## [0.4.0] - 2026-12-24
 
 ### Ajouté
