@@ -157,7 +157,7 @@ const HERO_ILLU = '<svg class="hero-illu" viewBox="0 0 460 470" aria-hidden="tru
 function heroVisual(live,urgentCount){
   const latest=[...live].sort((a,b)=>b.at-a.at)[0];
   return `<div class="hero-visual">
-    <div class="hero-photo">${HERO_PHOTO?`<img src="${HERO_PHOTO}" alt="" width="447" height="447">`:HERO_ILLU}</div>
+    <div class="hero-photo">${HERO_PHOTO?`<img src="${HERO_PHOTO}" alt="" width="800" height="800">`:HERO_ILLU}</div>
     ${latest?`<a class="hero-card" href="#offre-${latest.id}"><span class="tag b-new">Nouveau · ${esc(ago(latest.at).toLowerCase())}</span><b>${esc(latest.title)}</b><span>${esc(latest.company)} · ${esc(latest.city)}</span><span class="hero-pay">${esc(latest.pay)}</span></a>`:""}
     ${urgentCount?`<span class="hero-badge">${urgentCount} offre${urgentCount>1?"s":""} urgente${urgentCount>1?"s":""}</span>`:""}
   </div>`;

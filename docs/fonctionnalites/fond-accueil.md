@@ -14,6 +14,5 @@ Donner une ambiance Horeca à la page d'accueil, sans gêner la lecture : le cho
 
 ## Ajouter la photo (quand elle est prête sur Canva)
 - [x] Toi : préparer l'image dans Canva (design « Restauration », page 4 « duo »)
-- [x] Claude : la convertir en WebP léger dans `assets/img/accueil.webp` (version provisoire 447 px, 28 Ko)
-- [ ] Claude : la remplacer par l'export pleine qualité (1080 px) quand le fichier sera disponible
+- [x] Claude : la convertir en WebP léger dans `assets/img/accueil.webp` (800 × 800 px, 45 Ko)
 - [x] Claude : renseigner `HERO_PHOTO = "assets/img/accueil.webp"` dans `assets/js/app.js`
