@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.2] - 2026-12-24
+
+### Corrigé
+- Les visiteurs reçoivent la nouvelle version du site dès sa mise en ligne (numéro de version sur les fichiers CSS et JS).
+
 ## [0.4.1] - 2026-12-24
 
 ### Ajouté
