@@ -99,6 +99,8 @@ Le site est publié par **GitHub Pages** depuis la branche `main`, dossier racin
 | [Cahier des charges](docs/cahier-des-charges.md) | Parcours, fonctionnalités, tarifs, règles métier |
 | [Production WordPress](docs/production-wordpress.md) | Hébergement, extensions, pages, RGPD |
 | [Mettre à jour la maquette](docs/mettre-a-jour.md) | Modifier le site sans casser la démo |
+| [Méthode de travail](docs/methode-de-travail.md) | Branches, commits, versions : comment le projet avance |
+| [Contexte projet](CLAUDE.md) | Décisions prises et règles, pour reprendre le projet n'importe quand |
 
 ## Licence
 
