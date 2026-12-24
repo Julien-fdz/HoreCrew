@@ -2,6 +2,22 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.0] - 2026-12-24
+
+### Ajouté
+- App : descriptif déroulable de chaque annonce (infos clés, missions, profil, avantages), numéro d'annonce et bouton Partager.
+- Site : lancement gratuit jusqu'au 30 juin 2027 (page Tarifs, publication sans paiement, FAQ adaptée). Packs de crédits annoncés pour la suite.
+- Site : page d'accueil habillée d'un motif d'icônes Horeca, avec une fenêtre qui présente la dernière offre et le nombre d'offres urgentes.
+- Documentation : méthode de travail (branches, commits, versions), contexte projet (`CLAUDE.md`), modèle économique, fiches de fonctionnalités.
+
+### Modifié
+- Adresses mises à jour après le changement de nom du compte GitHub (Julien-fdz).
+- Option Shortlist retirée pendant le lancement.
+
+### Corrigé
+- Certains éléments masqués restaient visibles (moyen de paiement, champs du shift).
+- Champs de recherche de la page d'accueil alignés.
+
 ## [0.3.1] - 2026-12-24
 
 ### Ajouté
