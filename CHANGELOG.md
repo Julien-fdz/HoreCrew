@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.4] - 2026-12-24
+
+### Modifié
+- Puces de filtre de la page d'accueil : CDD, CDI, Extra, Flexi-job, Indépendant, Traiteur, Events.
+
+### Ajouté
+- Type de contrat « Indépendant » (publication d'offre et données Google for Jobs).
+- Secteurs Traiteur et Events sur les offres, avec une offre de démo « Chef traiteur indépendant·e ».
+
 ## [0.4.3] - 2026-12-24
 
 ### Supprimé

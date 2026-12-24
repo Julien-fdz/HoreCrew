@@ -42,7 +42,7 @@ const PROV = {"Bruxelles":"Bruxelles-Capitale","Liège":"Liège","Namur":"Namur"
   "Wavre":"Brabant wallon","Durbuy":"Luxembourg","Arlon":"Luxembourg","Louvain":"Brabant flamand","Hasselt":"Limbourg"};
 const PROVINCES = ["Bruxelles-Capitale","Anvers","Brabant flamand","Brabant wallon","Flandre-Occidentale","Flandre-Orientale","Hainaut","Liège","Limbourg","Luxembourg","Namur"];
 const CATS = {cuisine:"Cuisine",salle:"Salle",bar:"Bar",plonge:"Plonge",hotel:"Hôtel/Réception",management:"Management"};
-const CONTRACTS = ["CDI","CDD","Flexi-job","Étudiant","Extra"];
+const CONTRACTS = ["CDI","CDD","Flexi-job","Étudiant","Extra","Indépendant"];
 const SCHEDULES = {coupe:"Coupé",continu:"Continu",soir:"Soir",weekend:"Week-end"};
 const H = 3600e3, NOW = Date.now();
 
@@ -73,8 +73,10 @@ const jobs = [
   desc:"Boutique-hôtel de 40 chambres avenue Louise. Horaire de jour, 38 h.",tasks:["Remise en état des chambres","Contrôle du minibar"],profile:["Expérience en hôtellerie appréciée"]},
  {id:13,title:"Sous-chef",cat:"cuisine",company:"Bistro Eilandje",city:"Anvers",contract:"CDI",schedule:"coupe",pay:"3 100 €",unit:"brut / mois",at:NOW-14*H,
   desc:"Bistro moderne de 60 couverts. Le chef cherche son bras droit.",tasks:["Remplacer le chef en son absence","Encadrer 3 commis"],profile:["3 ans en cuisine","Néerlandais courant"]},
- {id:14,title:"Runner événement",cat:"salle",company:"Atomium Events Traiteur",city:"Bruxelles",contract:"Extra",schedule:"soir",pay:"17 €",unit:"brut / heure",at:NOW-3*H,urgent:"soir",extra72:true,
-  desc:"Réception de 400 personnes ce soir. 18 h – 1 h, repas offert.",tasks:["Débarrassage","Réassort des buffets"],profile:["Tenue noire","Aucune expérience exigée"]}
+ {id:14,title:"Runner événement",cat:"salle",company:"Atomium Events Traiteur",city:"Bruxelles",contract:"Extra",sectors:["events","traiteur"],schedule:"soir",pay:"17 €",unit:"brut / heure",at:NOW-3*H,urgent:"soir",extra72:true,
+  desc:"Réception de 400 personnes ce soir. 18 h – 1 h, repas offert.",tasks:["Débarrassage","Réassort des buffets"],profile:["Tenue noire","Aucune expérience exigée"]},
+ {id:15,title:"Chef traiteur indépendant·e",cat:"cuisine",company:"Saveurs & Réceptions",city:"Namur",contract:"Indépendant",sectors:["traiteur","events"],schedule:"weekend",pay:"350 €",unit:"par prestation",at:NOW-26*H,
+  desc:"Traiteur pour mariages et réceptions d'entreprise. Nous cherchons des chefs indépendants pour nos événements du week-end.",tasks:["Préparer les buffets et les plats chauds sur place","Encadrer 2 commis pendant l'événement"],profile:["Statut d'indépendant (numéro BCE)","3 ans d'expérience en cuisine, idéalement en traiteur","Permis B apprécié"]}
 ];
 /* Candidates already received (demo) */
 const applications = [
@@ -122,14 +124,13 @@ const sorted = () => liveJobs().sort((a,b)=>(boosted(b)?1:0)-(boosted(a)?1:0) ||
 
 /* ---------- State ---------- */
 const F = {q:"",loc:"",chip:"",contract:"",schedule:"",urgent:false,x72:false};
-const CHIPS = [["cat","cuisine","Cuisine"],["cat","salle","Salle"],["cat","bar","Bar"],["cat","plonge","Plonge"],["cat","hotel","Hôtel/Réception"],["cat","management","Management"],["contract","extra","Extra/Flexi"],["contract","etudiant","Étudiant"]];
+const CHIPS = [["contract","CDD","CDD"],["contract","CDI","CDI"],["contract","Extra","Extra"],["contract","Flexi-job","Flexi-job"],["contract","Indépendant","Indépendant"],["sector","traiteur","Traiteur"],["sector","events","Events"]];
 function matches(j){
   if(F.q){const q=norm(F.q).trim(); const hay=norm([j.title,j.company,CATS[j.cat],j.desc,j.city].join(" ")); if(!q.split(/\s+/).every(w=>hay.includes(w))) return false;}
   if(F.loc){ if(F.loc.startsWith("p:")){ if(PROV[j.city]!==F.loc.slice(2)) return false;} else if(j.city!==F.loc.slice(2)) return false; }
   if(F.chip){const [type,v]=F.chip.split(":");
-    if(type==="cat" && j.cat!==v) return false;
-    if(type==="contract" && v==="extra" && !["Extra","Flexi-job"].includes(j.contract)) return false;
-    if(type==="contract" && v==="etudiant" && j.contract!=="Étudiant") return false;}
+    if(type==="contract" && j.contract!==v) return false;
+    if(type==="sector" && !(j.sectors||[]).includes(v)) return false;}
   if(F.contract && j.contract!==F.contract) return false;
   if(F.schedule && j.schedule!==F.schedule) return false;
   if(F.urgent && !j.urgent) return false;
@@ -513,9 +514,9 @@ function bindCandidates(j){document.querySelectorAll("[data-itw-ask]").forEach(b
   b.dataset.armed="1";b.textContent=`Confirmer : ${ITW} € HTVA`;b.classList.remove("btn-ghost");b.classList.add("btn-primary");}));}
 
 /* ---------- SEO : schema.org JobPosting (Google for Jobs) ---------- */
-const EMP_TYPE = {"CDI":"FULL_TIME","CDD":"TEMPORARY","Flexi-job":"PART_TIME","Étudiant":"PART_TIME","Extra":"PER_DIEM"};
+const EMP_TYPE = {"CDI":"FULL_TIME","CDD":"TEMPORARY","Flexi-job":"PART_TIME","Étudiant":"PART_TIME","Extra":"PER_DIEM","Indépendant":"CONTRACTOR"};
 function salaryLd(j){const nums=(String(j.pay).match(/\d[\d\s\u202f.]*(?:,\d+)?/g)||[]).map(x=>parseFloat(x.replace(/[\s\u202f.]/g,"").replace(",","."))).filter(n=>n>0);
-  if(!nums.length) return undefined; const unit=/heure/.test(j.unit)?"HOUR":"MONTH";
+  if(!nums.length||!/heure|mois/.test(j.unit)) return undefined; const unit=/heure/.test(j.unit)?"HOUR":"MONTH";
   return {"@type":"MonetaryAmount",currency:"EUR",value:{"@type":"QuantitativeValue",...(nums.length>1?{minValue:nums[0],maxValue:nums[1]}:{value:nums[0]}),unitText:unit}};}
 function setJobLd(j){const old=document.getElementById("jobLd"); if(old) old.remove(); if(!j||!isLive(j)) return;
   const ld={"@context":"https://schema.org/","@type":"JobPosting",title:j.title,
