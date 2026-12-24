@@ -124,7 +124,7 @@ const sorted = () => liveJobs().sort((a,b)=>(boosted(b)?1:0)-(boosted(a)?1:0) ||
 
 /* ---------- State ---------- */
 const F = {q:"",loc:"",chip:"",contract:"",schedule:"",urgent:false,x72:false};
-const CHIPS = [["contract","CDD","CDD"],["contract","CDI","CDI"],["contract","Extra","Extra"],["contract","Flexi-job","Flexi-job"],["contract","Indépendant","Indépendant"],["sector","traiteur","Traiteur"],["sector","events","Events"]];
+const CHIPS = [["contract","CDD","CDD"],["contract","CDI","CDI"],["contract","Extra","Extra"],["contract","Flexi-job","Flexi-job"],["contract","Indépendant","Indépendant"],["contract","Étudiant","Étudiant"]];
 function matches(j){
   if(F.q){const q=norm(F.q).trim(); const hay=norm([j.title,j.company,CATS[j.cat],j.desc,j.city].join(" ")); if(!q.split(/\s+/).every(w=>hay.includes(w))) return false;}
   if(F.loc){ if(F.loc.startsWith("p:")){ if(PROV[j.city]!==F.loc.slice(2)) return false;} else if(j.city!==F.loc.slice(2)) return false; }
