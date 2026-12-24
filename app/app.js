@@ -56,7 +56,45 @@
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
   }
 
-  var WA_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+  function dateFr(ts) {
+    var d = new Date(ts), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear();
+  }
+
+  function list_(title, items) {
+    if (!items || !items.length) return "";
+    return "<h3>" + title + "</h3><ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function details(o) {
+    var facts = [["Contrat", o.contrat], ["Horaire", o.horaire], ["Salaire", payText(o)], ["Début", o.debut], ["Lieu", o.ville]]
+      .filter(function (f) { return f[1]; })
+      .map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("");
+    return '<details class="desc"><summary><span class="when-closed">Voir le descriptif</span><span class="when-open">Masquer le descriptif</span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>' +
+      '<div class="desc-body">' +
+        (o.description ? '<p class="intro">' + esc(o.description) + "</p>" : "") +
+        '<dl class="facts">' + facts + "</dl>" +
+        list_("Vos missions", o.missions) +
+        list_("Profil recherché", o.profil) +
+        list_("Ce que nous offrons", o.avantages) +
+        '<div class="desc-foot"><span>Annonce n° ' + esc(o.id) + " · publiée le " + dateFr(o.at) + "</span>" +
+        '<button type="button" class="share" data-share="' + esc(o.id) + '">Partager</button></div>' +
+      "</div></details>";
+  }
+
+  function share(id, btn) {
+    var o = offres.filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!o) return;
+    var url = new URL(SITE_URL + "#offre-" + o.id, location.href).href;
+    var data = { title: o.titre + " · " + o.etablissement, text: o.titre + " chez " + o.etablissement + " (" + o.ville + "), vu sur Horecrew", url: url };
+    if (navigator.share) { navigator.share(data).catch(function () { /* partage annulé */ }); return; }
+    var done = function () { btn.textContent = "Lien copié ✓"; setTimeout(function () { btn.textContent = "Partager"; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copiez le lien :", url); });
+    else window.prompt("Copiez le lien :", url);
+  }
+
+  var WA_ICON ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>';
 
   function card(o) {
     var extra = groupOf(o) === "extras";
@@ -71,6 +109,7 @@
         '<span class="tag">' + esc(o.horaire) + "</span>" +
         (urgent ? '<span class="tag urgent">' + esc(o.urgence) + "</span>" : "") +
       "</div>" +
+      details(o) +
       '<div class="actions">' +
         '<a class="btn btn-apply" href="' + SITE_URL + "#postuler-" + encodeURIComponent(o.id) + '">' + (extra ? "Je suis dispo" : "Postuler en 30 s") + "</a>" +
         '<a class="btn btn-wa" href="' + esc(waLink(o)) + '" target="_blank" rel="noopener" aria-label="Contacter via WhatsApp pour ' + esc(o.titre) + '">' + WA_ICON + "</a>" +
@@ -118,6 +157,11 @@
         select(next.dataset.tab, true);
       }
     });
+  });
+
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-share]") : null;
+    if (b) share(b.getAttribute("data-share"), b);
   });
 
   function load() {
