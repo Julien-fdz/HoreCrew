@@ -23,6 +23,7 @@ Repères dans `assets/js/app.js` :
 3. Committer avec un message clair, par exemple `Prix du Boost passé à 89 €`.
 4. Pousser sur `main` : le site se met à jour en 1 à 2 minutes.
 5. Noter le changement dans `CHANGELOG.md`.
+6. Augmenter le numéro `?v=` des fichiers CSS et JS dans `index.html` (par ex. `?v=0.4.2` → `?v=0.4.3`) : les visiteurs reçoivent alors tout de suite la nouvelle version, au lieu de celle gardée en mémoire par leur navigateur.
 
 Pour une grosse modification, travailler sur une branche (par exemple `feature/version-nl`), ouvrir une Pull Request, la relire, puis la fusionner dans `main`.
 
