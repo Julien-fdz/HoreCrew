@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.5] - 2026-12-24
+
+### Modifié
+- Puces de filtre : CDD, CDI, Extra, Flexi-job, Indépendant, Étudiant (Traiteur et Events retirés).
+
 ## [0.4.4] - 2026-12-24
 
 ### Modifié
