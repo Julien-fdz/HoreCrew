@@ -13,6 +13,7 @@ Donner une ambiance Horeca à la page d'accueil, sans gêner la lecture : le cho
 - [x] Mode sombre
 
 ## Ajouter la photo (quand elle est prête sur Canva)
-- [ ] Toi : préparer l'image dans Canva (840 × 860 px, sujet au centre, sans texte, sans visage reconnaissable)
-- [ ] Claude : l'exporter, la convertir en WebP léger dans `assets/img/accueil.webp`
-- [ ] Claude : renseigner `HERO_PHOTO = "assets/img/accueil.webp"` dans `assets/js/app.js`
+- [x] Toi : préparer l'image dans Canva (design « Restauration », page 4 « duo »)
+- [x] Claude : la convertir en WebP léger dans `assets/img/accueil.webp` (version provisoire 447 px, 28 Ko)
+- [ ] Claude : la remplacer par l'export pleine qualité (1080 px) quand le fichier sera disponible
+- [x] Claude : renseigner `HERO_PHOTO = "assets/img/accueil.webp"` dans `assets/js/app.js`
