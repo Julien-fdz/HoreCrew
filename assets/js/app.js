@@ -4,7 +4,7 @@ const WA_NUMBER = "32470123456"; // démo
 
 /* ---------- i18n ---------- */
 const I18N = {
-  fr:{nav_jobs:"Offres",nav_post:"Publier",nav_mine:"Mes annonces",nav_pricing:"Tarifs",cta_post:"Publier une offre",
+  fr:{nav_app:"App mobile",app_t:"Les offres dans votre poche",app_p:"Installez l'app Horecrew : les nouveaux emplois et les extras du soir, en un coup d'œil.",app_cta:"Ouvrir l'app",nav_jobs:"Offres",nav_post:"Publier",nav_mine:"Mes annonces",nav_pricing:"Tarifs",cta_post:"Publier une offre",
     slogan:"Le job Horeca, en 30 secondes.",hero_a:"Le job Horeca,",hero_b:"en 30 secondes.",
     hero_sub:"Cuisine, salle, bar, hôtel. Des offres vérifiées partout en Belgique. Postulez sans compte, depuis votre téléphone.",
     active:"offres actives",search_ph:"Métier : cuisinier, serveur…",all_be:"Toute la Belgique",search:"Rechercher",
@@ -18,7 +18,7 @@ const I18N = {
     step1:"Poste & contrat",step2:"Établissement",step3:"Formule & paiement",preview:"Aperçu en direct",
     my_title:"Mes annonces",candidates:"candidatures",call:"Appeler",whatsapp:"WhatsApp",ask_itw:"Activer la Shortlist",
     pricing_t:"Des prix simples. Sans engagement.",faq:"Questions fréquentes",choose:"Choisir"},
-  nl:{nav_jobs:"Vacatures",nav_post:"Plaatsen",nav_mine:"Mijn advertenties",nav_pricing:"Tarieven",cta_post:"Vacature plaatsen",
+  nl:{nav_app:"Mobiele app",app_t:"De vacatures op zak",app_p:"Installeer de Horecrew-app: nieuwe jobs en extra's van vanavond, in één oogopslag.",app_cta:"App openen",nav_jobs:"Vacatures",nav_post:"Plaatsen",nav_mine:"Mijn advertenties",nav_pricing:"Tarieven",cta_post:"Vacature plaatsen",
     slogan:"De horecajob, in 30 seconden.",hero_a:"De horecajob,",hero_b:"in 30 seconden.",
     hero_sub:"Keuken, zaal, bar, hotel. Gecontroleerde vacatures in heel België. Solliciteer zonder account, vanaf je gsm.",
     active:"actieve vacatures",search_ph:"Beroep: kok, kelner…",all_be:"Heel België",search:"Zoeken",
@@ -151,12 +151,24 @@ function locOptions(sel){
   return `<option value="">${t("all_be")}</option><optgroup label="Provinces">${PROVINCES.map(p=>`<option value="p:${esc(p)}"${sel==="p:"+p?" selected":""}>${esc(p)}</option>`).join("")}</optgroup>
   <optgroup label="Villes">${cities.map(c=>`<option value="c:${esc(c)}"${sel==="c:"+c?" selected":""}>${esc(c)}</option>`).join("")}</optgroup>`;
 }
+/* Photo de la page d'accueil : mettre le chemin de l'image (ex. "assets/img/accueil.webp"). Vide = illustration. */
+const HERO_PHOTO = "";
+const HERO_ILLU = '<svg class="hero-illu" viewBox="0 0 460 470" aria-hidden="true"><circle cx="250" cy="250" r="200" fill="var(--surface-2)"/><g fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M150 120c-10-18 10-30 0-48" opacity=".55"/><path d="M200 108c-10-18 10-30 0-48" opacity=".55"/><path d="M250 120c-10-18 10-30 0-48" opacity=".55"/><ellipse cx="200" cy="318" rx="150" ry="26" fill="var(--surface)"/><path d="M80 300a120 120 0 0 1 240 0z" fill="var(--accent-soft)"/><path d="M70 300h260"/><path d="M200 180v-14"/><circle cx="200" cy="160" r="8" fill="var(--surface)"/><path d="M118 262a86 86 0 0 1 36-52" opacity=".6"/><path d="M350 170h44l-5 46a17 17 0 0 1-34 0z" fill="var(--surface)"/><path d="M372 233v70"/><path d="M350 304h44"/></g><g fill="var(--sage)"><ellipse cx="96" cy="350" rx="16" ry="7" transform="rotate(-24 96 350)"/><ellipse cx="300" cy="358" rx="14" ry="6" transform="rotate(18 300 358)"/></g></svg>';
+function heroVisual(live,urgentCount){
+  const latest=[...live].sort((a,b)=>b.at-a.at)[0];
+  return `<div class="hero-visual">
+    <div class="hero-photo">${HERO_PHOTO?`<img src="${HERO_PHOTO}" alt="" width="840" height="860">`:HERO_ILLU}</div>
+    ${latest?`<a class="hero-card" href="#offre-${latest.id}"><span class="tag b-new">Nouveau · ${esc(ago(latest.at).toLowerCase())}</span><b>${esc(latest.title)}</b><span>${esc(latest.company)} · ${esc(latest.city)}</span><span class="hero-pay">${esc(latest.pay)}</span></a>`:""}
+    ${urgentCount?`<span class="hero-badge">${urgentCount} offre${urgentCount>1?"s":""} urgente${urgentCount>1?"s":""}</span>`:""}
+  </div>`;
+}
 function viewHome(){
   const live=liveJobs(), urgentCount=live.filter(j=>j.urgent).length, x72Count=live.filter(j=>j.extra72).length;
   return `<section class="hero"><div class="wrap">
     <span class="live" aria-live="polite"><i aria-hidden="true"></i><span id="activeCount">${live.length}</span>&nbsp;${t("active")}</span>
     <h1>${t("hero_a")} <em>${t("hero_b")}</em></h1>
     <p class="hero-sub">${t("hero_sub")}</p>
+    ${heroVisual(live,urgentCount)}
     <form class="search" role="search" id="searchForm">
       <div class="field-ico">${ICON.search}<label class="sr" for="q">Métier</label><input id="q" type="search" placeholder="${t("search_ph")}" value="${esc(F.q)}" autocomplete="off"></div>
       <div class="field-ico">${ICON.pin}<label class="sr" for="loc">Ville ou province</label><select id="loc">${locOptions(F.loc)}</select></div>
@@ -178,6 +190,7 @@ function viewHome(){
       <div class="list-head"><h2 id="listTitle">${t("latest")}</h2><span id="resCount" aria-live="polite"></span></div>
       <ul class="jobs" id="jobList"></ul>
       <div class="emp-banner"><h3>${t("emp_t")}</h3><p>${t("emp_p")} ${FREE?`<b>Publication gratuite ${FREE_LABEL}.</b>`:"Annonce dès 69 € HTVA, Extra urgent 72 h à 29 €."}</p><a class="btn" href="#publier">${t("cta_post")}</a></div>
+      <div class="app-banner"><div><h3>${t("app_t")}</h3><p>${t("app_p")}</p></div><a class="btn btn-primary" href="app/">${t("app_cta")}</a></div>
     </section>
   </div>`;
 }

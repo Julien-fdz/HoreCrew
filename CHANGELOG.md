@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.1] - 2026-12-24
+
+### Ajouté
+- Lien « App mobile » dans le menu du site et carte « Les offres dans votre poche » sous la liste des offres.
+
 ## [0.3.0] - 2026-12-22
 
 ### Ajouté
