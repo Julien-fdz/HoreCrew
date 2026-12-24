@@ -177,7 +177,7 @@ function viewHome(){
     <section aria-labelledby="listTitle" style="display:grid;gap:14px;min-width:0">
       <div class="list-head"><h2 id="listTitle">${t("latest")}</h2><span id="resCount" aria-live="polite"></span></div>
       <ul class="jobs" id="jobList"></ul>
-      <div class="emp-banner"><h3>${t("emp_t")}</h3><p>${t("emp_p")} Annonce dès 69 € HTVA, Extra urgent 72 h à 29 €.</p><a class="btn" href="#publier">${t("cta_post")}</a></div>
+      <div class="emp-banner"><h3>${t("emp_t")}</h3><p>${t("emp_p")} ${FREE?`<b>Publication gratuite ${FREE_LABEL}.</b>`:"Annonce dès 69 € HTVA, Extra urgent 72 h à 29 €."}</p><a class="btn" href="#publier">${t("cta_post")}</a></div>
     </section>
   </div>`;
 }
@@ -303,13 +303,16 @@ const ITW_TXT = `Le recruteur ${BRAND} interviewe vos candidats et vous présent
 const GUARANTEE = `Garantie ${BRAND} : moins de 5 candidatures en 7 jours ? Votre annonce est prolongée gratuitement de 30 jours.`;
 const REG_NOTE = "Service de recrutement-sélection proposé conformément à l'enregistrement régional (Bruxelles, Wallonie, Flandre).";
 const LAUNCH_CODE = "FONDATEUR50";
+/* Lancement gratuit : changer la date ici suffit. Après cette date, les prix normaux reviennent. */
+const FREE_UNTIL = "2027-06-30", FREE_LABEL = "jusqu'au 30 juin 2027";
+const FREE = Date.now() < Date.parse(FREE_UNTIL+"T23:59:59");
 const BOOST_DAYS = 7;
 const pub = {step:1,title:"",cat:"cuisine",contract:"CDI",schedule:"coupe",pay:"",unit:"brut / mois",city:"Bruxelles",urgent:"",desc:"",company:"",contact:"",phone:"",email:"",housing:false,tips:false,plan:"boost",interview:false,method:"bancontact",paying:false,done:null,code:"",shiftDate:"",shiftTime:""};
-const codeOk = () => pub.code.trim().toUpperCase()===LAUNCH_CODE;
-function pubTotal(){const base=PLANS[pub.plan].price, disc=codeOk()?base:0, itw=pub.interview?ITW:0;
+const codeOk = () => FREE || pub.code.trim().toUpperCase()===LAUNCH_CODE;
+function pubTotal(){const base=PLANS[pub.plan].price, disc=codeOk()?base:0, itw=(!FREE&&pub.interview)?ITW:0;
   const ht=base-disc+itw; const tva=Math.round(ht*21)/100; return {base,disc,itw,ht,tva,ttc:Math.round((ht+tva)*100)/100};}
 function payLabel(){const tt=pubTotal().ttc; return tt>0?`${t("pay")} ${eur(tt)}`:(LANG==="nl"?"Gratis publiceren":"Publier gratuitement");}
-function totalsHtml(){const tot=pubTotal(); return `<div><span>${esc(PLANS[pub.plan].name)}</span><span>${eur(tot.base)}</span></div>${tot.disc?`<div style="color:var(--sage);font-weight:700"><span>Code ${LAUNCH_CODE}</span><span>−${eur(tot.disc)}</span></div>`:""}${tot.itw?`<div><span>Option Shortlist</span><span>${eur(tot.itw)}</span></div>`:""}<div><span>Sous-total HTVA</span><span>${eur(tot.ht)}</span></div><div><span>TVA 21 %</span><span>${eur(tot.tva)}</span></div><div class="grand"><span>Total TVAC</span><span>${eur(tot.ttc)}</span></div>`;}
+function totalsHtml(){const tot=pubTotal(); return `<div><span>${esc(PLANS[pub.plan].name)}</span><span>${eur(tot.base)}</span></div>${tot.disc?`<div style="color:var(--sage);font-weight:700"><span>${FREE?"Lancement gratuit":"Code "+LAUNCH_CODE}</span><span>−${eur(tot.disc)}</span></div>`:""}${tot.itw?`<div><span>Option Shortlist</span><span>${eur(tot.itw)}</span></div>`:""}<div><span>Sous-total HTVA</span><span>${eur(tot.ht)}</span></div><div><span>TVA 21 %</span><span>${eur(tot.tva)}</span></div><div class="grand"><span>Total TVAC</span><span>${eur(tot.ttc)}</span></div>`;}
 const phoneOk = v => {const d=String(v).replace(/\D/g,""); return /^\+?[0-9 ().\/-]+$/.test(String(v).trim()) && d.length>=9 && d.length<=15;};
 const emailOk = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const todayISO = () => {const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10);};
@@ -321,7 +324,7 @@ function previewJob(){const x=pub.plan==="extra";
 function viewPublish(){
   if(pub.done){const j=pub.done; return `<div class="wrap page" style="max-width:640px"><div class="card done" data-testid="pub-done">
     <span class="ok">${ICON.check}</span><h1>Votre annonce est en ligne</h1>
-    <p>${j.free?`Annonce offerte avec le code ${LAUNCH_CODE}${j.interview?" (Shortlist payée)":""}`:"Paiement accepté (démo)"}. <b>${esc(j.title)}</b> ${j.boost?`est épinglée en tête de liste pendant ${BOOST_DAYS} jours, avec badge Urgent. Les candidats correspondants reçoivent une alerte WhatsApp.`:j.extra72?`est en ligne avec le badge Urgent et expire automatiquement dans 72 h.`:"apparaît maintenant en haut des dernières offres, pour 30 jours."} Les candidatures arrivent dans « Mes annonces ».${pub.lastItw?` Shortlist : ${ITW_TXT.charAt(0).toLowerCase()+ITW_TXT.slice(1)}.`:""}</p>
+    <p>${j.free?`${FREE?"Annonce publiée gratuitement pendant le lancement":"Annonce offerte avec le code "+LAUNCH_CODE}${j.interview?" (Shortlist payée)":""}`:"Paiement accepté (démo)"}. <b>${esc(j.title)}</b> ${j.boost?`est épinglée en tête de liste pendant ${BOOST_DAYS} jours, avec badge Urgent. Les candidats correspondants reçoivent une alerte WhatsApp.`:j.extra72?`est en ligne avec le badge Urgent et expire automatiquement dans 72 h.`:"apparaît maintenant en haut des dernières offres, pour 30 jours."} Les candidatures arrivent dans « Mes annonces ».${pub.lastItw?` Shortlist : ${ITW_TXT.charAt(0).toLowerCase()+ITW_TXT.slice(1)}.`:""}</p>
     <div class="actions"><a class="btn btn-primary" href="#offres">Voir dans la liste</a><a class="btn btn-ghost" href="#employeur">${t("my_title")}</a><button class="btn btn-ghost" type="button" id="pubAgain">Publier une autre offre</button></div></div></div>`;}
   const s=pub.step, pct=Math.round(s/3*100);
   let body="";
@@ -350,21 +353,21 @@ function viewPublish(){
       <label class="check"><input type="checkbox" id="p-housing" data-k="housing"${pub.housing?" checked":""}> Logement possible</label>
       <label class="check"><input type="checkbox" id="p-tips" data-k="tips"${pub.tips?" checked":""}> Pourboires</label></div>`;
   if(s===3){ body=`
-    <fieldset class="fld"><legend>Choisissez votre formule <span style="font-weight:500;color:var(--muted)">(prix HTVA)</span></legend><div class="plans">${Object.entries(PLANS).map(([k,p])=>`<div class="plan"><input type="radio" name="p-plan" id="plan-${k}" value="${k}"${pub.plan===k?" checked":""}><label for="plan-${k}"><b>${p.name}</b><span class="price">${p.price} €</span><span class="desc">${p.desc}</span></label></div>`).join("")}</div></fieldset>
+    <fieldset class="fld"><legend>Choisissez votre formule <span style="font-weight:500;color:var(--muted)">${FREE?"(gratuit pendant le lancement)":"(prix HTVA)"}</span></legend><div class="plans">${Object.entries(PLANS).map(([k,p])=>`<div class="plan"><input type="radio" name="p-plan" id="plan-${k}" value="${k}"${pub.plan===k?" checked":""}><label for="plan-${k}"><b>${p.name}</b><span class="price">${FREE?`<s style="font-size:.9rem;color:var(--muted)">${p.price} €</s> 0 €`:`${p.price} €`}</span><span class="desc">${p.desc}</span></label></div>`).join("")}</div></fieldset>
     <div class="row2" id="shiftFields"${pub.plan==="extra"?"":" hidden"}>
       <div class="fld" id="f-sdate"><label for="p-sdate">Date du shift *</label><input id="p-sdate" type="date" data-k="shiftDate" min="${todayISO()}" value="${esc(pub.shiftDate)}"></div>
       <div class="fld" id="f-stime"><label for="p-stime">Horaire du shift *</label><input id="p-stime" type="text" data-k="shiftTime" maxlength="30" placeholder="Ex. 18 h – 1 h" value="${esc(pub.shiftTime)}"></div>
     </div>
-    <div class="addon"><label class="check"><input type="checkbox" id="p-itw" data-k="interview"${pub.interview?" checked":""}> <span><b>Option Shortlist, +${ITW} € HTVA.</b><br>${ITW_TXT}.</span></label></div>
+    ${FREE?"":`<div class="addon"><label class="check"><input type="checkbox" id="p-itw" data-k="interview"${pub.interview?" checked":""}> <span><b>Option Shortlist, +${ITW} € HTVA.</b><br>${ITW_TXT}.</span></label></div>`}
     <p class="note" id="guarNote"${pub.plan==="extra"?" hidden":""}><b>${GUARANTEE.split(" : ")[0]} :</b> ${GUARANTEE.split(" : ")[1]}</p>
-    <div class="fld" id="f-code" style="max-width:320px"><label for="p-code">Code de lancement</label><input id="p-code" type="text" data-k="code" value="${esc(pub.code)}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Facultatif"><span class="hint" id="codeHint" aria-live="polite">${codeOk()?"✓ Code appliqué : annonce offerte (hors Shortlist).":"Offre de lancement : gratuit 3 mois pour les 50 premiers établissements."}</span></div>
+    ${FREE?`<p class="launch" role="note"><b>Lancement :</b> publication gratuite ${FREE_LABEL}. Aucun paiement demandé.</p>`:`<div class="fld" id="f-code" style="max-width:320px"><label for="p-code">Code de lancement</label><input id="p-code" type="text" data-k="code" value="${esc(pub.code)}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Facultatif"><span class="hint" id="codeHint" aria-live="polite">${codeOk()?"✓ Code appliqué : annonce offerte (hors Shortlist).":"Offre de lancement : gratuit 3 mois pour les 50 premiers établissements."}</span></div>`}
     <fieldset class="fld" id="payMethod"${pubTotal().ttc>0?"":" hidden"}><legend>Moyen de paiement</legend><div class="seg"><input type="radio" name="p-method" id="pm-0" value="bancontact"${pub.method==="bancontact"?" checked":""}><label for="pm-0">Bancontact</label><input type="radio" name="p-method" id="pm-1" value="carte"${pub.method==="carte"?" checked":""}><label for="pm-1">Carte Visa / Mastercard</label></div></fieldset>
     <div class="total" id="totals">${totalsHtml()}</div>
-    <p class="paynote"><span class="paylogos"><span>Bancontact</span><span>VISA</span><span>MC</span></span> Paiement Bancontact / carte (démo). Aucun débit réel. Facture avec n° TVA envoyée par email.</p>`;}
+    ${FREE?"":`<p class="paynote"><span class="paylogos"><span>Bancontact</span><span>VISA</span><span>MC</span></span> Paiement Bancontact / carte (démo). Aucun débit réel. Facture avec n° TVA envoyée par email.</p>`}`;}
   const nav = `<div class="step-nav">${s>1?`<button type="button" class="btn btn-ghost" id="prevStep"${pub.paying?" disabled":""}>${t("prev")}</button>`:""}
     ${s<3?`<button type="submit" class="btn btn-primary">${t("next")}</button>`:`<button type="submit" class="btn btn-primary" id="payBtn"${pub.paying?" disabled":""}>${pub.paying?`<span class="spinner" aria-hidden="true"></span> Publication en cours…`:payLabel()}</button>`}</div>`;
   return `<div class="wrap page">
-    <div style="display:grid;gap:6px"><span class="eyebrow">Espace employeur</span><h1 style="font-size:clamp(1.8rem,6vw,2.4rem)">${t("cta_post")}</h1><p style="color:var(--ink-2)">3 étapes, environ 3 minutes. Prix HTVA.</p></div>
+    <div style="display:grid;gap:6px"><span class="eyebrow">Espace employeur</span><h1 style="font-size:clamp(1.8rem,6vw,2.4rem)">${t("cta_post")}</h1><p style="color:var(--ink-2)">${FREE?`3 étapes, environ 3 minutes. <b>Gratuit ${FREE_LABEL}.</b> En version finale, la publication se fait depuis votre compte employeur gratuit.`:"3 étapes, environ 3 minutes. Prix HTVA."}</p></div>
     <div class="steps"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progression"><i style="width:${pct}%"></i></div>
       <ol>${["step1","step2","step3"].map((k,i)=>`<li${i+1===s?' aria-current="step"':""}${i+1<s?' class="past"':""}>${i+1}. ${t(k)}</li>`).join("")}</ol></div>
     <div class="pub-grid">
@@ -424,26 +427,34 @@ const FAQ=[["Combien de temps mon annonce reste-t-elle en ligne ?","30 jours pou
  ["Les candidats doivent-ils créer un compte ?","Non. Ils postulent en 30 secondes avec prénom, téléphone, statut et commune, ou directement via WhatsApp. C'est gratuit pour eux."],
  ["Puis-je publier un flexi-job ou un job étudiant ?","Oui. Choisissez Flexi-job, Étudiant ou Extra comme type de contrat. Les candidats peuvent filtrer sur ces statuts."],
  ["Recevrai-je une facture ?","Oui, une facture conforme avec numéro de TVA (21 %) est envoyée par email après chaque paiement Bancontact ou carte. Les prix sont indiqués HTVA."]];
+if(FREE){
+  const ans={"Combien coûte une annonce ?":`Rien pendant le lancement : la publication est gratuite ${FREE_LABEL}. Ensuite, vous achèterez des packs de crédits, utilisables quand vous en avez besoin.`,
+    "Comment profiter de l'offre de lancement ?":`Rien à faire : créez votre compte employeur et publiez. C'est gratuit ${FREE_LABEL}.`,
+    "Recevrai-je une facture ?":"Pendant le lancement, rien n'est facturé. Les packs de crédits seront facturés avec TVA (21 %)."};
+  for(let i=FAQ.length-1;i>=0;i--){ if(FAQ[i][0]==="Comment fonctionne l'option Shortlist ?") FAQ.splice(i,1); else if(ans[FAQ[i][0]]) FAQ[i][1]=ans[FAQ[i][0]]; }
+  FAQ.splice(2,0,["Que se passe-t-il après le lancement ?","Vous achetez un pack de crédits (par exemple 10 crédits) et vous l'utilisez au besoin : 1 crédit = 1 annonce classique, les formules mises en avant coûtent plus de crédits. Vos annonces déjà publiées restent en ligne jusqu'à leur fin."],
+    ["Pourquoi faut-il un compte employeur ?","Pour garantir des offres réelles : chaque établissement a son compte et les annonces sont vérifiées avant publication. Les candidats, eux, postulent sans compte."]);
+}
 const CONTACT = (subj) => `mailto:contact@horecrew.be?subject=${encodeURIComponent(subj)}`;
 function viewPricing(){
   const card=(k,hot,extra)=>{const p=PLANS[k];return `<div class="pcard${hot?" hot":""}">${hot?'<span class="flag">Le plus choisi</span>':""}<h3>${p.name}</h3>
-    <div class="amount">${p.price} € <small>HTVA</small></div><ul>${extra.map(x=>`<li>${x}</li>`).join("")}</ul>
-    <a class="btn ${hot?"btn-primary":"btn-ghost"} btn-block" href="#publier" data-plan="${k}">${t("choose")}</a></div>`;};
+    <div class="amount">${FREE?`0 € <small>au lieu de ${p.price} € HTVA</small>`:`${p.price} € <small>HTVA</small>`}</div><ul>${extra.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <a class="btn ${hot?"btn-primary":"btn-ghost"} btn-block" href="#publier" data-plan="${k}">${FREE?"Publier gratuitement":t("choose")}</a></div>`;};
   return `<div class="wrap page">
-    <div class="launch" role="note"><b>Offre de lancement :</b> gratuit 3 mois pour les 50 premiers établissements. Code <b>${LAUNCH_CODE}</b> à l'étape 3.</div>
-    <div class="price-head"><span class="eyebrow">${t("nav_pricing")}</span><h1>${t("pricing_t")}</h1><p style="color:var(--ink-2)">Vous payez à l'annonce. Candidatures illimitées, sans commission à l'embauche. Prix HTVA, TVA 21 % en sus.</p></div>
+    <div class="launch" role="note">${FREE?`<b>Lancement :</b> publier une annonce est <b>gratuit ${FREE_LABEL}</b>. Il suffit de créer votre compte employeur.`:`<b>Offre de lancement :</b> gratuit 3 mois pour les 50 premiers établissements. Code <b>${LAUNCH_CODE}</b> à l'étape 3.`}</div>
+    <div class="price-head"><span class="eyebrow">${t("nav_pricing")}</span><h1>${t("pricing_t")}</h1><p style="color:var(--ink-2)">${FREE?"Pendant le lancement, toutes les annonces sont gratuites. Ensuite : des packs de crédits, utilisables quand vous en avez besoin. Candidatures illimitées, sans commission à l'embauche.":"Vous payez à l'annonce. Candidatures illimitées, sans commission à l'embauche. Prix HTVA, TVA 21 % en sus."}</p></div>
     <div class="price-grid">
       ${card("essentiel",false,["30 jours en ligne","Candidatures illimitées","Contact par téléphone et WhatsApp","Garantie "+BRAND+" incluse"])}
       ${card("boost",true,["30 jours en ligne","7 jours en tête de liste","Badge Urgent","Alerte WhatsApp aux candidats"])}
       ${card("extra",false,["Pour un shift ce soir / ce week-end","Date et horaire du shift","Badge Urgent","Expire automatiquement après 72 h"])}
     </div>
     <div class="guarantee" role="note"><b>Garantie ${BRAND}</b><span>Moins de 5 candidatures en 7 jours ? Votre annonce est prolongée gratuitement de 30 jours.</span></div>
-    <section class="service" aria-labelledby="svcT"><div style="display:grid;gap:10px"><span class="eyebrow" style="color:inherit;opacity:.7">Option Shortlist</span>
+    ${FREE?"":`<section class="service" aria-labelledby="svcT"><div style="display:grid;gap:10px"><span class="eyebrow" style="color:inherit;opacity:.7">Option Shortlist</span>
       <h2 id="svcT">Pas le temps de trier ? On interviewe pour vous.</h2>
       <p style="opacity:.9">${ITW_TXT}.</p>
       <p style="font-size:.78rem;opacity:.75">${REG_NOTE}</p></div>
-      <div style="display:grid;gap:12px"><div class="amount">+${ITW} € <small style="color:var(--bg);opacity:.75">HTVA par annonce</small></div><a class="btn" href="#publier" data-itw="1">Ajouter à mon annonce</a></div></section>
-    <div class="soon"><span><b>Bientôt :</b> abonnement illimité pour groupes & chaînes.</span><a class="btn btn-ghost btn-sm" href="${CONTACT("Abonnement groupes & chaînes "+BRAND)}">Nous contacter</a></div>
+      <div style="display:grid;gap:12px"><div class="amount">+${ITW} € <small style="color:var(--bg);opacity:.75">HTVA par annonce</small></div><a class="btn" href="#publier" data-itw="1">Ajouter à mon annonce</a></div></section>`}
+    ${FREE?`<div class="soon"><span><b>Après le lancement : les packs de crédits.</b> Achetez un pack (par ex. 10 crédits) et utilisez-le au besoin : 1 crédit = 1 annonce classique.</span><a class="btn btn-ghost btn-sm" href="${CONTACT("Packs de crédits "+BRAND)}">Être prévenu</a></div>`:`<div class="soon"><span><b>Bientôt :</b> abonnement illimité pour groupes & chaînes.</span><a class="btn btn-ghost btn-sm" href="${CONTACT("Abonnement groupes & chaînes "+BRAND)}">Nous contacter</a></div>`}
     <section class="faq" aria-labelledby="faqT"><h2 id="faqT" style="font-size:1.5rem;margin-bottom:6px">${t("faq")}</h2>
       ${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>
     <section class="card" aria-label="Informations légales" style="display:grid;gap:8px;font-size:.9rem;color:var(--ink-2)"><h2 style="font-size:1.1rem;color:var(--ink)">Mentions légales & RGPD</h2>
@@ -478,7 +489,7 @@ function viewCandidates(j){
     <a class="back" href="#employeur">${ICON.back} ${t("my_title")}</a>
     <div style="display:grid;gap:6px"><span class="eyebrow">${esc(j.company)} · ${esc(j.city)}</span><h1 style="font-size:clamp(1.6rem,5vw,2.2rem)">${esc(j.title)}</h1><p style="color:var(--ink-2)">${list.length} ${t("candidates")}</p></div>
     ${(j.interview||itwAsked.has(String(j.id)))?`<p class="inline-confirm" role="status">Shortlist activée : notre recruteur interviewe les candidats et vous présente les 3 meilleurs en 7 jours.${j.interview?"":` +${ITW} € HTVA sur votre prochaine facture.`}</p>`
-      :`<div class="addon" style="display:grid;gap:10px"><p><b>Pas le temps d'appeler tout le monde ?</b> Option Shortlist : ${ITW_TXT.charAt(0).toLowerCase()+ITW_TXT.slice(1)}.</p><button type="button" class="btn btn-ghost btn-sm" style="justify-self:start" data-itw-ask="${j.id}">${t("ask_itw")} (+${ITW} € HTVA)</button></div>`}
+      :FREE?"":`<div class="addon" style="display:grid;gap:10px"><p><b>Pas le temps d'appeler tout le monde ?</b> Option Shortlist : ${ITW_TXT.charAt(0).toLowerCase()+ITW_TXT.slice(1)}.</p><button type="button" class="btn btn-ghost btn-sm" style="justify-self:start" data-itw-ask="${j.id}">${t("ask_itw")} (+${ITW} € HTVA)</button></div>`}
     ${list.length?`<div class="cand-list" style="display:grid;gap:12px">${list.map((a,i)=>{const key=j.id+"-"+a.at;return `<div class="cand${a.fresh?" fresh":""}" data-testid="cand">
       <div class="cand-head"><span class="avatar" aria-hidden="true">${initials(a.name)}</span><div style="min-width:0;flex:1"><h3 style="font-size:1.1rem">${esc(a.name)} ${a.fresh?'<span class="tag b-house">Nouveau</span>':""}</h3>
         <p style="font-size:.88rem;color:var(--ink-2)"><b>${esc(a.statut||"–")}</b> · ${esc(a.commune||"–")} · ${esc(a.exp)} · ${esc(a.avail)} · ${(a.langs||[]).map(esc).join(" / ")||"–"}${a.cv?" · CV : "+esc(a.cv):""}</p></div>
