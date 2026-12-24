@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.6] - 2026-12-24
+
+### Supprimé
+- Puce « Extra 72 h » de la page d'accueil (les offres Extra 72 h restent visibles avec leur badge).
+
 ## [0.4.5] - 2026-12-24
 
 ### Modifié

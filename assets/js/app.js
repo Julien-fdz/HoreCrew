@@ -164,7 +164,7 @@ function heroVisual(live,urgentCount){
   </div>`;
 }
 function viewHome(){
-  const live=liveJobs(), urgentCount=live.filter(j=>j.urgent).length, x72Count=live.filter(j=>j.extra72).length;
+  const live=liveJobs(), urgentCount=live.filter(j=>j.urgent).length;
   return `<section class="hero"><div class="wrap">
     <span class="live" aria-live="polite"><i aria-hidden="true"></i><span id="activeCount">${live.length}</span>&nbsp;${t("active")}</span>
     <h1>${t("hero_a")} <em>${t("hero_b")}</em></h1>
@@ -177,7 +177,6 @@ function viewHome(){
     </form>
     <div class="chips" role="group" aria-label="Catégories">
       <button type="button" class="chip urgent-chip" id="urgentChip" aria-pressed="${F.urgent}">${t("urgent_only")} (${urgentCount})</button>
-      <button type="button" class="chip urgent-chip" id="x72Chip" aria-pressed="${F.x72}">${t("x72")} (${x72Count})</button>
       ${CHIPS.map(([ty,v,l])=>`<button type="button" class="chip" data-chip="${ty}:${v}" aria-pressed="${F.chip===ty+":"+v}">${l}</button>`).join("")}
     </div>
   </div></section>
@@ -207,7 +206,6 @@ function bindHome(){
     document.querySelectorAll("[data-chip]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.chip===F.chip));
     renderList();}));
   $("#urgentChip").addEventListener("click",e=>{F.urgent=!F.urgent;e.currentTarget.setAttribute("aria-pressed",F.urgent);renderList();});
-  $("#x72Chip").addEventListener("click",e=>{F.x72=!F.x72;e.currentTarget.setAttribute("aria-pressed",F.x72);renderList();});
 }
 function waLink(j){return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Bonjour, je souhaite postuler pour "${j.title}" chez ${j.company} (${j.city}), vu sur ${BRAND}.`)}`;}
 
@@ -426,7 +424,7 @@ function bindPublish(){
 /* ---------- Pricing ---------- */
 const FAQ=[["Combien de temps mon annonce reste-t-elle en ligne ?","30 jours pour l'Annonce et l'Annonce Boost (épinglée en tête de liste les 7 premiers jours). L'Extra urgent 72 h expire automatiquement après 72 h."],
  ["Combien coûte une annonce ?","Annonce 69 € HTVA, Annonce Boost 99 € HTVA, Extra urgent 72 h 29 € HTVA. Option Shortlist : +290 € HTVA. TVA 21 % en sus."],
- ["Qu'est-ce que l'Extra urgent 72 h ?","Pour remplacer quelqu'un ce soir ou ce week-end : indiquez la date et l'horaire du shift, l'annonce porte le badge Urgent et disparaît après 72 h. Les candidats la trouvent avec le filtre « Extra 72 h »."],
+ ["Qu'est-ce que l'Extra urgent 72 h ?","Pour remplacer quelqu'un ce soir ou ce week-end : indiquez la date et l'horaire du shift, l'annonce porte le badge Urgent et disparaît après 72 h. Elle apparaît en tête des offres urgentes, avec un compte à rebours."],
  ["Quelle est la Garantie "+BRAND+" ?","Moins de 5 candidatures en 7 jours ? Votre annonce (Annonce ou Annonce Boost) est prolongée gratuitement de 30 jours, sans démarche de votre part."],
  ["Comment fonctionne l'option Shortlist ?",`${ITW_TXT}, avec un compte rendu pour chacun. ${ITW} € HTVA par annonce. ${REG_NOTE}`],
  ["Comment profiter de l'offre de lancement ?",`Gratuit 3 mois pour les 50 premiers établissements : saisissez le code ${LAUNCH_CODE} à l'étape 3 de la publication. L'annonce est offerte, seule l'option Shortlist reste payante.`],
