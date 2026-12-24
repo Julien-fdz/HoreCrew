@@ -4,7 +4,7 @@ const WA_NUMBER = "32470123456"; // démo
 
 /* ---------- i18n ---------- */
 const I18N = {
-  fr:{nav_jobs:"Offres",nav_post:"Publier",nav_mine:"Mes annonces",nav_pricing:"Tarifs",cta_post:"Publier une offre",
+  fr:{nav_app:"App mobile",app_t:"Les offres dans votre poche",app_p:"Installez l'app Horecrew : les nouveaux emplois et les extras du soir, en un coup d'œil.",app_cta:"Ouvrir l'app",nav_jobs:"Offres",nav_post:"Publier",nav_mine:"Mes annonces",nav_pricing:"Tarifs",cta_post:"Publier une offre",
     slogan:"Le job Horeca, en 30 secondes.",hero_a:"Le job Horeca,",hero_b:"en 30 secondes.",
     hero_sub:"Cuisine, salle, bar, hôtel. Des offres vérifiées partout en Belgique. Postulez sans compte, depuis votre téléphone.",
     active:"offres actives",search_ph:"Métier : cuisinier, serveur…",all_be:"Toute la Belgique",search:"Rechercher",
@@ -18,7 +18,7 @@ const I18N = {
     step1:"Poste & contrat",step2:"Établissement",step3:"Formule & paiement",preview:"Aperçu en direct",
     my_title:"Mes annonces",candidates:"candidatures",call:"Appeler",whatsapp:"WhatsApp",ask_itw:"Activer la Shortlist",
     pricing_t:"Des prix simples. Sans engagement.",faq:"Questions fréquentes",choose:"Choisir"},
-  nl:{nav_jobs:"Vacatures",nav_post:"Plaatsen",nav_mine:"Mijn advertenties",nav_pricing:"Tarieven",cta_post:"Vacature plaatsen",
+  nl:{nav_app:"Mobiele app",app_t:"De vacatures op zak",app_p:"Installeer de Horecrew-app: nieuwe jobs en extra's van vanavond, in één oogopslag.",app_cta:"App openen",nav_jobs:"Vacatures",nav_post:"Plaatsen",nav_mine:"Mijn advertenties",nav_pricing:"Tarieven",cta_post:"Vacature plaatsen",
     slogan:"De horecajob, in 30 seconden.",hero_a:"De horecajob,",hero_b:"in 30 seconden.",
     hero_sub:"Keuken, zaal, bar, hotel. Gecontroleerde vacatures in heel België. Solliciteer zonder account, vanaf je gsm.",
     active:"actieve vacatures",search_ph:"Beroep: kok, kelner…",all_be:"Heel België",search:"Zoeken",
@@ -178,6 +178,7 @@ function viewHome(){
       <div class="list-head"><h2 id="listTitle">${t("latest")}</h2><span id="resCount" aria-live="polite"></span></div>
       <ul class="jobs" id="jobList"></ul>
       <div class="emp-banner"><h3>${t("emp_t")}</h3><p>${t("emp_p")} Annonce dès 69 € HTVA, Extra urgent 72 h à 29 €.</p><a class="btn" href="#publier">${t("cta_post")}</a></div>
+      <div class="app-banner"><div><h3>${t("app_t")}</h3><p>${t("app_p")}</p></div><a class="btn btn-primary" href="app/">${t("app_cta")}</a></div>
     </section>
   </div>`;
 }
